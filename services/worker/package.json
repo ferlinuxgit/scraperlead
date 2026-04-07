@@ -9,7 +9,7 @@
     "start": "node dist/index.js",
     "lint": "eslint .",
     "typecheck": "tsc --project tsconfig.json --noEmit",
-    "test": "node -e \"console.log('No tests in @scraperlead/worker yet')\""
+    "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {
     "@scraperlead/types": "workspace:*"

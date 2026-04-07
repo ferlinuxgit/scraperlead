@@ -37,6 +37,7 @@ documentation/
    - `apps/web/.env.example` a `apps/web/.env.local` (opcional)
    - `apps/api/.env.example` a `apps/api/.env` (opcional)
    - `services/worker/.env.example` a `services/worker/.env` (opcional)
+   - En Docker Compose, `api` y `worker` sobrescriben `DATABASE_URL` para usar el hostname `postgres`
 3. Arranca todo el monorepo:
 
    ```bash

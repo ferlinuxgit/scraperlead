@@ -1,40 +1,62 @@
-# Documentación del proyecto
+# Documentacion
 
-Documentación funcional de la **Plataforma de Lead Generation, Scraping y Outreach Automático con IA**.
+Centro de referencia para arquitectura, producto, backlog y estado de ejecucion del proyecto.
+
+## Lectura recomendada
+
+1. [overview.md](../overview.md)
+2. [specification.md](../specification.md)
+3. [roadmap.md](roadmap.md)
+4. [jira-linear-backlog.md](jira-linear-backlog.md)
+
+## Estado actual
+
+- La app ya tiene una base funcional de `leads` con persistencia real en PostgreSQL.
+- Existen modulos bootstrap para `discovery`, `inbox`, `automations` y `ops`.
+- Las integraciones externas clave siguen pendientes: Serper, scraping real, OpenAI, SMTP, IMAP y scheduler de automatizaciones.
 
 ## Documentos principales
 
-- [overview.md](../overview.md) – Visión general, arquitectura, modelo de datos y fases de desarrollo
-- [specification.md](../specification.md) – Especificación funcional, actores, reglas y criterios
+| Documento | Uso |
+|-----------|-----|
+| [overview.md](../overview.md) | Vision general, arquitectura, flujo end-to-end y fases macro |
+| [specification.md](../specification.md) | Reglas funcionales, actores, estados y comportamiento esperado |
+| [roadmap.md](roadmap.md) | Hoja de ruta ejecutiva desde la base actual hasta una version productiva |
+| [jira-linear-backlog.md](jira-linear-backlog.md) | Backlog detallado y priorizado por historias/tareas |
 
-## Anexos (documentation/)
+## Arquitectura y producto
 
-| Documento | Descripción |
-|-----------|-------------|
-| [bpmn-flow.md](bpmn-flow.md) | Diagramas de flujo BPMN (Mermaid) y lectura semántica |
-| [use-cases-by-role.md](use-cases-by-role.md) | Casos de uso por rol (Admin, Sales, Ops, IA/QA, Manual) |
-| [edge-cases-and-errors.md](edge-cases-and-errors.md) | Casos edge y errores esperados con estrategia de manejo |
-| [ai-prompts-spec.md](ai-prompts-spec.md) | Especificación exacta de prompts IA con contratos JSON |
-| [jira-linear-backlog.md](jira-linear-backlog.md) | Backlog priorizado para Jira/Linear |
-| [technologias.md](technologias.md) | Tecnologías del proyecto: especificación y justificación |
-| [PROTOCOLO-EQUIPO.md](PROTOCOLO-EQUIPO.md) | Protocolo interno: Git, ramas, PRs, parejas, Coolify |
-| [CHECKLIST-DESPLIEGUE-COOLIFY.md](CHECKLIST-DESPLIEGUE-COOLIFY.md) | Checklist de despliegue en Coolify (Staging/Producción) |
-| [TAREAS-POR-PAREJA.md](TAREAS-POR-PAREJA.md) | Tareas específicas asignadas a cada una de las 4 parejas |
+| Documento | Uso |
+|-----------|-----|
+| [bpmn-flow.md](bpmn-flow.md) | Diagramas del flujo operacional |
+| [use-cases-by-role.md](use-cases-by-role.md) | Casos de uso por rol |
+| [edge-cases-and-errors.md](edge-cases-and-errors.md) | Errores, casos borde y fallback |
+| [ai-prompts-spec.md](ai-prompts-spec.md) | Contratos y prompts de IA |
+| [technologias.md](technologias.md) | Justificacion del stack |
 
-## Documentación UI/UX por pareja (análisis funcional + propuestas de pantallas)
+## Operacion y equipo
 
-| Documento | Área | Descripción |
-|-----------|------|-------------|
-| [INVENTARIO-PANTALLAS-POR-PAREJA.md](INVENTARIO-PANTALLAS-POR-PAREJA.md) | — | Inventario definitivo de pantallas por pareja (17 pantallas) |
-| [PLANTILLA-DOC-PAREJA.md](PLANTILLA-DOC-PAREJA.md) | — | Plantilla estándar para documentos de área |
-| [pareja-1-frontend-core-leads-kanban.md](pareja-1-frontend-core-leads-kanban.md) | P1 | Leads: listado, Kanban, detalle, timeline |
-| [pareja-2-frontend-comunicacion-inbox-emails.md](pareja-2-frontend-comunicacion-inbox-emails.md) | P2 | Inbox, conversación, composer, respuesta sugerida IA |
-| [pareja-3-admin-operaciones.md](pareja-3-admin-operaciones.md) | P3 | Admin: dashboard, jobs, discovery, scraping, logs |
-| [pareja-4-automatizaciones-configuracion.md](pareja-4-automatizaciones-configuracion.md) | P4 | Secuencias, automatizaciones, configuración global |
-| [REVISION-FINAL-DOCS-UIUX.md](REVISION-FINAL-DOCS-UIUX.md) | — | Revisión cruzada y criterios de aceptación compartidos |
+| Documento | Uso |
+|-----------|-----|
+| [PROTOCOLO-EQUIPO.md](PROTOCOLO-EQUIPO.md) | Protocolo de ramas, PRs y coordinacion |
+| [CHECKLIST-DESPLIEGUE-COOLIFY.md](CHECKLIST-DESPLIEGUE-COOLIFY.md) | Checklist de despliegue |
+| [TAREAS-POR-PAREJA.md](TAREAS-POR-PAREJA.md) | Desglose operativo por equipos |
 
-## Glosario unificado
+## UI y modulos funcionales
 
-- **Estados del lead:** NEW, DISCOVERED, SCRAPED, ENRICHED, READY_TO_SEND, EMAIL_SENT, WAITING_REPLY, ENGAGED, MANUAL, WON, LOST
-- **Intents:** interested, question, objection, not_interested, unsubscribe, auto_reply
-- **Next actions:** manual, close_lost, pause_sequence, auto_reply
+| Documento | Area |
+|-----------|------|
+| [INVENTARIO-PANTALLAS-POR-PAREJA.md](INVENTARIO-PANTALLAS-POR-PAREJA.md) | Inventario completo de pantallas |
+| [PLANTILLA-DOC-PAREJA.md](PLANTILLA-DOC-PAREJA.md) | Plantilla comun de documentacion |
+| [pareja-1-frontend-core-leads-kanban.md](pareja-1-frontend-core-leads-kanban.md) | Leads, kanban, detalle y timeline |
+| [pareja-2-frontend-comunicacion-inbox-emails.md](pareja-2-frontend-comunicacion-inbox-emails.md) | Inbox, threads, composer y respuesta IA |
+| [pareja-3-admin-operaciones.md](pareja-3-admin-operaciones.md) | Dashboard operativo, jobs, discovery, scraping y logs |
+| [pareja-4-automatizaciones-configuracion.md](pareja-4-automatizaciones-configuracion.md) | Secuencias, reglas y configuracion global |
+| [REVISION-FINAL-DOCS-UIUX.md](REVISION-FINAL-DOCS-UIUX.md) | Revision cruzada y criterios de cierre |
+
+## Glosario minimo
+
+- `Lead status`: `NEW`, `DISCOVERED`, `SCRAPED`, `ENRICHED`, `READY_TO_SEND`, `EMAIL_SENT`, `WAITING_REPLY`, `ENGAGED`, `MANUAL`, `WON`, `LOST`
+- `Intent`: `interested`, `question`, `objection`, `not_interested`, `unsubscribe`, `auto_reply`
+- `Next action`: `manual`, `close_lost`, `pause_sequence`, `auto_reply`
+- `Bootstrap`: modulo visible y navegable, pero aun sin integracion real externa

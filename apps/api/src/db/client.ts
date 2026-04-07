@@ -1,5 +1,8 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
+import { loadProjectEnv } from '../env/load-env.js';
+
+loadProjectEnv();
 
 const databaseUrl = process.env.DATABASE_URL;
 

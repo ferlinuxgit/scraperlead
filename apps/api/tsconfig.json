@@ -3,10 +3,15 @@
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "rootDir": "./src",
     "outDir": "./dist",
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@scraperlead/types": [
+        "../../packages/types/src/index.ts"
+      ]
+    }
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "../../packages/types/src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }

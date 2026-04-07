@@ -9,9 +9,9 @@
     "start": "node dist/index.js",
     "lint": "eslint .",
     "typecheck": "tsc --project tsconfig.json --noEmit",
-    "test": "node -e \"console.log('No tests in @scraperlead/api yet')\"",
-    "db:generate": "drizzle-kit generate --config ../../drizzle.config.ts",
-    "db:migrate": "drizzle-kit migrate --config ../../drizzle.config.ts"
+    "test": "tsx --test src/**/*.test.ts",
+    "db:generate": "pnpm --dir ../.. exec drizzle-kit generate --config drizzle.config.ts",
+    "db:migrate": "pnpm --dir ../.. exec drizzle-kit migrate --config drizzle.config.ts"
   },
   "dependencies": {
     "@scraperlead/types": "workspace:*",
